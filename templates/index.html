@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Biblioteca</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <h1>Registro de Libros</h1>
+
+    <!-- Botón Agregar -->
+    <div class="add-container">
+        <form action="{{ url_for('add') }}" method="post" class="form-add">
+            <input type="text" name="codigo" placeholder="Código" required>
+            <input type="text" name="titulo" placeholder="Título" required>
+            <input type="text" name="autor" placeholder="Autor" required>
+            <input type="number" name="anio" placeholder="Año" required>
+            <input type="text" name="categoria" placeholder="Categoría" required>
+            <button type="submit" class="btn add">Agregar Libro</button>
+        </form>
+    </div>
+
+    <!-- Mensajes flash -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    <ul class="flash-messages">
+        {% for category, message in messages %}
+        <li class="flash {{ category }}">{{ message }}</li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+    {% endwith %}
+
+    <!-- Tabla de libros -->
+   <table class="styled-table">
+    <thead>
+        <tr>
+            <th>Código</th>
+            <th>Título</th>
+            <th>Autor</th>
+            <th>Año</th>
+            <th>Categoría</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for libro in libros %}
+        <tr>
+            <td>{{ libro[0] }}</td>
+            <td>{{ libro[1] }}</td>
+            <td>{{ libro[2] }}</td>
+            <td>{{ libro[3] }}</td>
+            <td>{{ libro[4] }}</td>
+            <td>
+                <div class="action-buttons">
+                    <a class="edit-btn" href="{{ url_for('edit', codigo=libro[0]) }}">Editar</a>
+                    <a class="delete-btn" href="{{ url_for('delete', codigo=libro[0]) }}">Eliminar</a>
+                </div>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+</body>
+</html>
